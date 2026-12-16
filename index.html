@@ -3,10 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>わたしのサイト</title>
+<title>みんなの食場</title>
+<meta name="description" content="行ってよかったカフェや居酒屋を、みんなで持ち寄って紹介するサイト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ai:#1f3a5f;--ki:#f4c542;--shiro:#f7f9fb;--sumi:#20242c;--hai:#5f6775;--line:#dde3ea;--aka:#c8443a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--shiro);color:var(--sumi);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;line-height:1.8;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ki);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.rod{height:10px;background:var(--sumi)}
+.noren{display:flex;gap:5px;padding:0 5px}
+.noren span{flex:1;background:var(--ai);color:#fff;font-family:"Dela Gothic One","Yu Gothic",sans-serif;font-size:clamp(30px,11vw,76px);line-height:1;text-align:center;padding:clamp(18px,5vw,40px) 0 clamp(60px,16vw,120px);border-radius:0 0 4px 4px}
+.hero{text-align:center;padding:40px 0 28px}
+.hero p{margin:0 auto 22px;max-width:30em;font-size:18px}
+.btn{display:inline-block;background:var(--ki);color:var(--sumi);font:700 16px "Zen Maru Gothic",sans-serif;padding:12px 26px;border:2px solid var(--sumi);border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffd75e}
+h2{font-family:"Dela Gothic One","Yu Gothic",sans-serif;font-weight:400;font-size:26px;margin:0 0 6px;color:var(--ai)}
+section{padding:36px 0}
+.sub{color:var(--hai);margin:0 0 18px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:500 14px "Zen Maru Gothic",sans-serif;padding:6px 16px;border:1.5px solid var(--ai);background:#fff;color:var(--ai);border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ai);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ai);color:#fff}
+.card .kanji{font-family:"Dela Gothic One","Yu Gothic",sans-serif;font-size:30px;line-height:1;width:48px;height:48px;display:grid;place-items:center;background:var(--ki);color:var(--sumi);border-radius:6px;flex:none}
+.card h3{margin:0;font-size:17px;line-height:1.4}
+.card .meta{font-size:13px;opacity:.85}
+.card .body{padding:14px 16px;flex:1}
+.card .body p{margin:0 0 8px}
+.stars{color:#d99a00;letter-spacing:2px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--hai);color:var(--hai);border-radius:4px;padding:0 6px;margin-left:6px}
+.empty{padding:30px;text-align:center;color:var(--hai);background:#fff;border:1px dashed var(--line);border-radius:10px}
+form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:16px;max-width:640px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,select,textarea{font:400 16px "Zen Maru Gothic",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--shiro);color:var(--sumi);width:100%}
+textarea{min-height:96px;resize:vertical}
+.note{font-size:13px;color:var(--hai);margin:0}
+#msg{font-weight:700;color:var(--ai);min-height:1.5em;margin:0}
+footer{background:var(--sumi);color:#cfd5de;text-align:center;padding:26px 20px;font-size:14px;margin-top:20px}
+</style>
 </head>
 <body>
-<h1>はじめまして</h1>
-<p>ここに自己紹介を書きます。</p>
+<div class="rod"></div>
+<div class="noren" aria-hidden="true"><span>み</span><span>ん</span><span>な</span><span>の</span><span>食</span><span>場</span></div>
+
+<main>
+<div class="wrap">
+<div class="hero">
+<h1 style="position:absolute;left:-9999px">みんなの食場</h1>
+<p>行ってよかったカフェや居酒屋を、みんなで持ち寄る場所です。あなたの一軒を教えてください。</p>
+<a class="btn" href="#post">お店を投稿する</a>
+</div>
+
+<section id="posts">
+<h2>みんなの投稿</h2>
+<p class="sub">ジャンルを選ぶと絞り込めます。「サンプル」は見本の表示です。</p>
+<div class="chips" id="chips" role="group" aria-label="ジャンルで絞り込む"></div>
+<div class="grid" id="list" aria-live="polite"></div>
+</section>
+
+<section id="post">
+<h2>お店を投稿する</h2>
+<p class="sub">店名とひとことがあれば投稿できます。</p>
+<form id="form">
+<label>店名<input name="name" required maxlength="40" placeholder="例:喫茶 まどべ"></label>
+<label>ジャンル
+<select name="genre">
+<option>カフェ</option><option>居酒屋</option><option>ラーメン</option><option>定食・ランチ</option><option>その他</option>
+</select></label>
+<label>エリア<input name="area" maxlength="30" placeholder="例:新宿駅の近く"></label>
+<label>おすすめ度
+<select name="stars"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label>
+<label>ひとこと<textarea name="text" required maxlength="200" placeholder="おすすめのメニューや、行ってみた感想を書いてください"></textarea></label>
+<button class="btn" type="submit">投稿する</button>
+<p id="msg" role="status"></p>
+<p class="note">いまの版では、投稿はこの端末のブラウザにだけ保存されます。個人情報は書かないでください。</p>
+</form>
+</section>
+</div>
+</main>
+
+<footer>© みんなの食場</footer>
+
+<script>
+const KEY="shokuba_posts";
+const GENRES=["すべて","カフェ","居酒屋","ラーメン","定食・ランチ","その他"];
+const KANJI={"カフェ":"茶","居酒屋":"酒","ラーメン":"麺","定食・ランチ":"食","その他":"店"};
+const SAMPLES=[
+{name:"喫茶 まどべ",genre:"カフェ",area:"駅の近く",stars:5,text:"窓際の席が落ち着く。ホットサンドとブレンドの組み合わせが定番です。",sample:true},
+{name:"居酒屋 ひのき",genre:"居酒屋",area:"繁華街",stars:4,text:"焼き鳥が一本から頼めて、一人でも入りやすい。〆の出汁茶漬けがおすすめ。",sample:true},
+{name:"麺処 ことり",genre:"ラーメン",area:"住宅街",stars:5,text:"あっさり醤油で、昼どきは少し並びます。",sample:true}
+];
+let filter="すべて";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function renderChips(){
+const box=document.getElementById("chips");box.textContent="";
+GENRES.forEach(g=>{const b=el("button","chip",g);b.type="button";b.setAttribute("aria-pressed",g===filter);b.onclick=()=>{filter=g;renderChips();renderList()};box.appendChild(b)})}
+function renderList(){
+const list=document.getElementById("list");list.textContent="";
+const all=[...load(),...SAMPLES].filter(p=>filter==="すべて"||p.genre===filter);
+if(!all.length){list.appendChild(el("div","empty","このジャンルの投稿はまだありません。最初の一軒を投稿してみましょう。"));return}
+all.forEach(p=>{
+const c=el("article","card"),top=el("div","top"),info=el("div");
+top.appendChild(el("div","kanji",KANJI[p.genre]||"店"));
+info.appendChild(el("h3","",p.name));
+info.appendChild(el("div","meta",p.genre+(p.area?"|"+p.area:"")));
+top.appendChild(info);
+const body=el("div","body"),s=el("p","stars","★".repeat(p.stars)+"☆".repeat(5-p.stars));
+if(p.sample)s.appendChild(el("span","tag","サンプル"));
+body.appendChild(s);body.appendChild(el("p","",p.text));
+c.appendChild(top);c.appendChild(body);list.appendChild(c)})}
+document.getElementById("form").addEventListener("submit",e=>{
+e.preventDefault();
+const f=e.target,d=new FormData(f);
+const post={name:d.get("name").trim(),genre:d.get("genre"),area:d.get("area").trim(),stars:Number(d.get("stars")),text:d.get("text").trim()};
+if(!post.name||!post.text)return;
+const arr=load();arr.unshift(post);
+const ok=save(arr);
+document.getElementById("msg").textContent=ok?"投稿しました。上の一覧に表示されています。":"保存できませんでした。ブラウザの設定を確認してください。";
+f.reset();filter="すべて";renderChips();renderList()});
+renderChips();renderList();
+</script>
 </body>
 </html>
